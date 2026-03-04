@@ -1,0 +1,33 @@
+image: registry.gitlab.com/gitlab.org/terraform-images/stable:latest
+
+
+value: "0_init"
+description: "select the desired folder to run terraform: 0_init, 1_lambda, 2_frontend, 3_backend"
+
+
+before_script: 
+ - echo "$TF_ROOT"
+ - Cd ${TF_ROOT}
+
+stages:
+ - validate
+ - build
+ - deploy
+ - destroy 
+
+
+init: 
+ stages: .pre
+ script:
+  -gitlab-terraform-init
+
+fmt: 
+ stages: .pre
+ script: 
+  -gitlab-terraform-init 
+   
+
+validate: 
+ stages: validate
+ script:  
+  -gitlab-terraform-validate
